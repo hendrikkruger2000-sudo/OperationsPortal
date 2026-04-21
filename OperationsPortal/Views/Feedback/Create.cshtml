@@ -1,0 +1,23 @@
+﻿@model OperationsPortal.Models.Feedback
+
+<h2>Submit Feedback</h2>
+
+<form asp-action="Create">
+    <div>
+        <label>Client Name</label>
+        <input asp-for="ClientName" />
+    </div>
+    <div>
+        <label>Rating (1-5)</label>
+        <input asp-for="Rating" type="number" min="1" max="5" />
+    </div>
+    <div>
+        <label>Complaint</label>
+        <textarea asp-for="Complaint"></textarea>
+    </div>
+    <div>
+        <label>Claim</label>
+        <textarea asp-for="Claim"></textarea>
+    </div>
+    <button type="submit">Save</button>
+</form>

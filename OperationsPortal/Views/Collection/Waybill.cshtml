@@ -1,0 +1,60 @@
+﻿@model OperationsPortal.Models.WaybillViewModel
+
+@{
+    ViewData["Title"] = (Model.ShipmentType == "Local" || Model.ShipmentType == "Export")
+        ? "Collection Waybill"
+        : "Shipment Waybill";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table table-bordered">
+    <tr><th>Shipment Type</th><td>@Model.ShipmentType</td></tr>
+    <tr><th>IncoTerm</th><td>@Model.IncoTerm</td></tr>
+    <tr><th>Collection Date</th><td>@Model.CollectionDate.ToShortDateString()</td></tr>
+    <tr><th>Shipper Notes</th><td>@Model.ShipperNotes</td></tr>
+</table>
+
+<h3>Collection Details</h3>
+<table class="table table-striped">
+    <tr><th>Company</th><td>@Model.CollectionCompanyName</td></tr>
+    <tr>
+        <th>Address</th>
+        <td>
+            @Model.CollectionStreet @Model.CollectionStreetNumber,
+            @Model.CollectionSuburb, @Model.CollectionCity,
+            @Model.CollectionPostalCode, @Model.CollectionCountry
+        </td>
+    </tr>
+    <tr><th>Region</th><td>@Model.CollectionRegion</td></tr>
+    <tr><th>Contact</th><td>@Model.CollectionContactName (@Model.CollectionContactNumber)</td></tr>
+    <tr><th>Emails</th><td>@Model.CollectionEmails</td></tr>
+</table>
+
+<h3>Delivery Details</h3>
+<table class="table table-striped">
+    <tr><th>Company</th><td>@Model.DeliveryCompanyName</td></tr>
+    <tr>
+        <th>Address</th>
+        <td>
+            @Model.DeliveryStreet @Model.DeliveryStreetNumber,
+            @Model.DeliverySuburb, @Model.DeliveryCity,
+            @Model.DeliveryPostalCode, @Model.DeliveryCountry
+        </td>
+    </tr>
+    <tr><th>Region</th><td>@Model.DeliveryRegion</td></tr>
+    <tr><th>Contact</th><td>@Model.DeliveryContactName (@Model.DeliveryContactNumber)</td></tr>
+    <tr><th>Emails</th><td>@Model.DeliveryEmails</td></tr>
+</table>
+
+@if (!string.IsNullOrEmpty(Model.BarcodeValue))
+{
+    <h3>Barcode</h3>
+    <img src="@Url.Action("GenerateBarcode", "Collection", new { code = Model.BarcodeValue })"
+         alt="Waybill Barcode" />
+    <p><strong>Code:</strong> @Model.BarcodeValue</p>
+}
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

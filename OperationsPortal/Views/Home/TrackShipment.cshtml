@@ -1,0 +1,41 @@
+﻿@model OperationsPortal.Models.ShipmentTrackingModel
+@{
+    ViewData["Title"] = "Track Shipment";
+}
+
+<div class="tracking-container">
+    <h2>@ViewData["Title"]</h2>
+
+    <!-- Explicitly point to CollectionController.TrackShipment -->
+    <form asp-controller="Collection" asp-action="TrackShipment" method="post" class="tracking-form">
+        <div class="mb-3">
+            <label asp-for="ShipmentReference">Enter Shipment Reference</label>
+            <input asp-for="ShipmentReference" class="form-control" placeholder="e.g. SHP000123" required />
+            <span asp-validation-for="ShipmentReference" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Track</button>
+    </form>
+
+    <!-- Results panel -->
+    @if (!string.IsNullOrEmpty(Model?.Status))
+    {
+        @if (!string.IsNullOrEmpty(Model?.Status))
+        {
+            <div class="tracking-result mt-4">
+                <h3>Shipment Details</h3>
+                <p><strong>Reference Number:</strong> @Model.ShipmentReference</p>
+                <p><strong>Waybill Number:</strong> @Model.WaybillNumber</p>
+                <p><strong>Weight:</strong> @Model.Weight</p>
+                <p><strong>Quantity:</strong> @Model.Quantity</p>
+                <p><strong>Shipment Type:</strong> @Model.Status</p>
+                <p><strong>Last Updated:</strong> @Model.LastUpdated.ToString("dd MMM yyyy HH:mm")</p>
+                <p><strong>Update:</strong> @Model.Update</p>
+
+                <a asp-controller="Collection" asp-action="DownloadWaybill" asp-route-id="@Model.ShipmentReference" class="btn btn-secondary">
+                    Download Documents
+                </a>
+            </div>
+        }
+    }
+</div>

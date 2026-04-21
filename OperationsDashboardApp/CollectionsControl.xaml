@@ -1,0 +1,72 @@
+﻿<UserControl x:Class="OperationsDashboardApp.CollectionsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wfi="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+             Height="Auto" Width="Auto">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Background="{StaticResource SecondaryBrush}">
+            <Label Content="Collections"
+                   FontFamily="{StaticResource FancyFont}"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource PrimaryBrush}"
+                   VerticalAlignment="Center"
+                   DockPanel.Dock="Left"
+                   Padding="10,0,0,0"/>
+            <Button x:Name="btnBack"
+                    Content="Back"
+                    DockPanel.Dock="Right"
+                    Margin="10,0,10,0"
+                    Click="Back_Click"
+                    Visibility="Collapsed"/>
+        </DockPanel>
+
+        <!-- Content -->
+        <Grid Grid.Row="1">
+            <DataGrid x:Name="dgvCollections"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      SelectionMode="Single"
+                      Margin="0"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Reference" Binding="{Binding ShipmentReference}" Width="*"/>
+                    <DataGridTextColumn Header="Client" Binding="{Binding CollectionCompanyName}" Width="*"/>
+                    <DataGridTextColumn Header="Origin" Binding="{Binding CollectionCountry}" Width="*"/>
+                    <DataGridTextColumn Header="Destination" Binding="{Binding DeliveryCountry}" Width="*"/>
+                    <DataGridTextColumn Header="Type" Binding="{Binding ShipmentType}" Width="*"/>
+                    <DataGridTextColumn Header="Inco Terms" Binding="{Binding IncoTerm}" Width="*"/>
+                    <DataGridTextColumn Header="Date" Binding="{Binding CollectionDate, StringFormat=yyyy/MM/dd}" Width="*"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding ShipmentUpdate}" Width="*"/>
+                    <DataGridTemplateColumn Header="Actions" Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button Content="View"
+                                            Click="ViewWaybill_Click"
+                                            Style="{StaticResource TableActionButton}"/>
+                                    <Button Content="Mark Collected"
+                                            Click="MarkCollected_Click"
+                                            Style="{StaticResource TableActionButton}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- PdfiumViewer hosted in WPF -->
+            <wfi:WindowsFormsHost x:Name="pdfHost" Visibility="Collapsed"/>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,61 @@
+﻿@model IEnumerable<OperationsPortal.Models.Collection>
+
+@{
+    ViewData["Title"] = "Collections";
+}
+
+<h2>Collections</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Collection</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Shipment Reference</th>
+            <th>Shipment Type</th>
+            <th>Collection Date</th>
+            <th>Collection Company</th>
+            <th>Delivery Company</th>
+            <th>Status</th>
+            <th>Pieces</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ShipmentReference</td>
+                <td>@item.ShipmentType</td>
+                <td>@item.CollectionDate.ToShortDateString()</td>
+                <td>@item.CollectionCompanyName</td>
+                <td>@item.DeliveryCompanyName</td>
+                <td>@item.ShipmentUpdate</td>
+                <td>
+                    @if (item.Pieces != null && item.Pieces.Any())
+                    {
+                        <ul>
+                            @foreach (var piece in item.Pieces)
+                            {
+                                <li>
+                                    @piece.Quantity x (@piece.Length cm × @piece.Width cm × @piece.Height cm, @piece.Weight kg)
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>No pieces recorded</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

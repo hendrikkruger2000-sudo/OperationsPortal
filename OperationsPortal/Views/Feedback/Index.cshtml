@@ -1,0 +1,26 @@
+﻿@model IEnumerable<OperationsPortal.Models.Feedback>
+
+<h2>Feedback</h2>
+<a asp-action="Create">Submit Feedback</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Client</th>
+            <th>Rating</th>
+            <th>Complaint</th>
+            <th>Claim</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ClientName</td>
+                <td>@item.Rating</td>
+                <td>@item.Complaint</td>
+                <td>@item.Claim</td>
+            </tr>
+        }
+    </tbody>
+</table>

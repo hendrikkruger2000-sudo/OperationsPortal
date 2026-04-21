@@ -1,0 +1,12 @@
+﻿@model OperationsPortal.Models.Collection
+
+<h2>Collection Confirmation</h2>
+
+<div class="alert alert-success">
+    @TempData["CollectionSuccess"]
+</div>
+
+<p>Shipment Reference: @Model.ShipmentReference</p>
+
+<a asp-action="DownloadWaybill" asp-route-id="@Model.Id" class="btn btn-primary">Download Waybill</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

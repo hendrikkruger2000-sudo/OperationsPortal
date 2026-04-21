@@ -1,0 +1,21 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Welcome!',
+                text: '@TempData["SuccessMessage"]',
+                confirmButtonText: 'Continue'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = '/Home/Index';
+                }
+            });
+        });
+    </script>
+}

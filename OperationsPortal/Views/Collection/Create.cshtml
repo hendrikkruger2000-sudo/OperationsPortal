@@ -1,0 +1,396 @@
+﻿@model OperationsPortal.Models.CollectionRequestViewModel
+@{
+    var waybillPath = TempData["WaybillPath"] as string;
+    var successMessage = TempData["CollectionSuccess"] as string;
+}
+@if (!string.IsNullOrEmpty(successMessage))
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: '@successMessage',
+                showCancelButton: true,
+                confirmButtonText: 'Download Waybill',
+                cancelButtonText: 'Close'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = '@waybillPath';
+                }
+            });
+        });
+    </script>
+}
+
+<h2 class="block-title">Book a Collection</h2>
+
+<form asp-action="Create" asp-controller="Collection" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <!-- Shipment Info Block -->
+    <div class="form-block">
+        <h3 class="block-title">Shipment Information</h3>
+
+        <div class="mb-3">
+            <label asp-for="ShipmentType" class="form-label">Shipment Type</label>
+            <select id="shipmentType" asp-for="ShipmentType" class="form-control">
+                <option>Local</option>
+                <option>Export</option>
+                <option>Import</option>
+                <option>Cross Trade</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IncoTerm" class="form-label">IncoTerm</label>
+            <select id="incoTerm" asp-for="IncoTerm" class="form-control"></select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CollectionDate" class="form-label">Collection Date</label>
+            <input asp-for="CollectionDate" type="date" class="form-control"
+                   value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="mb-3">
+            <h3 class="block-title">Weights & Dimensions</h3>
+            <div id="piecesContainer">
+                <div class="row piece-entry mb-2">
+                    <div class="col">
+                        <label class="form-label">Weight (kg)</label>
+                        <input asp-for="Pieces[0].Weight" class="form-control" />
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Length (cm)</label>
+                        <input asp-for="Pieces[0].Length" class="form-control" />
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Width (cm)</label>
+                        <input asp-for="Pieces[0].Width" class="form-control" />
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Height (cm)</label>
+                        <input asp-for="Pieces[0].Height" class="form-control" />
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Quantity</label>
+                        <input asp-for="Pieces[0].Quantity" class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <button type="button" id="addPieceBtn" class="btn btn-secondary mt-2">Add Piece</button>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ShipperNotes" class="form-label">Shipper Notes</label>
+            <textarea asp-for="ShipperNotes" class="form-control" placeholder="Special notes"></textarea>
+        </div>
+    </div>
+
+    <!-- Upload Documents Block -->
+    <div class="form-block">
+        <h3 class="block-title">Upload Documents</h3>
+        <div class="mb-3">
+            <label asp-for="DocumentFiles" class="form-label">Supporting Files</label>
+            <input asp-for="DocumentFiles" type="file" class="form-control" multiple />
+            <span asp-validation-for="DocumentFiles" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Two-column layout for Collection & Delivery -->
+    <div class="form-columns">
+        <!-- Collection Details Block -->
+        <div class="form-block">
+            <h3 class="block-title">Collection Details</h3>
+
+            <div class="mb-3">
+                <label asp-for="CollectionCompanyName" class="form-label">Company Name</label>
+                <input asp-for="CollectionCompanyName" class="form-control" placeholder="Company Name" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionStreet" class="form-label">Street Name</label>
+                <input asp-for="CollectionStreet" class="form-control" placeholder="Street Name" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionStreetNumber" class="form-label">Street Number</label>
+                <input asp-for="CollectionStreetNumber" class="form-control" placeholder="Street Number" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionSuburb" class="form-label">Suburb/Town</label>
+                <input asp-for="CollectionSuburb" class="form-control" placeholder="Suburb/Town" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionCity" class="form-label">City</label>
+                <input asp-for="CollectionCity" class="form-control" placeholder="City" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionPostalCode" class="form-label">Postal Code</label>
+                <input asp-for="CollectionPostalCode" class="form-control" placeholder="Postal Code" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionCountry" class="form-label">Country</label>
+                <select asp-for="CollectionCountry" id="collectionCountry" class="form-control"></select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionRegion" class="form-label">Region</label>
+                <select asp-for="CollectionRegion" id="collectionRegion" class="form-control"></select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionContactName" class="form-label">Contact Name</label>
+                <input asp-for="CollectionContactName" class="form-control" placeholder="Contact Name" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionContactNumber" class="form-label">Contact Number</label>
+                <input asp-for="CollectionContactNumber" class="form-control" placeholder="Contact Number" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CollectionEmails" class="form-label">Emails</label>
+                <input asp-for="CollectionEmails" class="form-control" placeholder="Enter emails separated by commas" />
+            </div>
+        </div>
+    
+
+        <!-- Delivery Details Block -->
+        <div class="form-block">
+            <h3 class="block-title">Delivery Details</h3>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryCompanyName" class="form-label">Company Name</label>
+                <input asp-for="DeliveryCompanyName" class="form-control" placeholder="Company Name" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryStreet" class="form-label">Street Name</label>
+                <input asp-for="DeliveryStreet" class="form-control" placeholder="Street Name" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryStreetNumber" class="form-label">Street Number</label>
+                <input asp-for="DeliveryStreetNumber" class="form-control" placeholder="Street Number" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliverySuburb" class="form-label">Suburb/Town</label>
+                <input asp-for="DeliverySuburb" class="form-control" placeholder="Suburb/Town" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryCity" class="form-label">City</label>
+                <input asp-for="DeliveryCity" class="form-control" placeholder="City" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryPostalCode" class="form-label">Postal Code</label>
+                <input asp-for="DeliveryPostalCode" class="form-control" placeholder="Postal Code" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryCountry" class="form-label">Country</label>
+                <select asp-for="DeliveryCountry" id="deliveryCountry" class="form-control"></select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryRegion" class="form-label">Region</label>
+                <select asp-for="DeliveryRegion" id="deliveryRegion" class="form-control"></select>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryContactName" class="form-label">Contact Name</label>
+                <input asp-for="DeliveryContactName" class="form-control" placeholder="Contact Name" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryContactNumber" class="form-label">Contact Number</label>
+                <input asp-for="DeliveryContactNumber" class="form-control" placeholder="Contact Number" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryEmails" class="form-label">Emails</label>
+                <input asp-for="DeliveryEmails" class="form-control" placeholder="Enter emails separated by commas" />
+            </div>
+        </div>
+    </div>
+        <!-- Submit button centered at bottom -->
+        <div class="form-submit">
+            <button type="submit" class="btn">Submit Collection</button>
+        </div>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+<script>
+            document.addEventListener("DOMContentLoaded", function () {
+        const addPieceBtn = document.getElementById("addPieceBtn");
+        const piecesContainer = document.getElementById("piecesContainer");
+        let pieceIndex = 1;
+
+        addPieceBtn.addEventListener("click", () => {
+            const div = document.createElement("div");
+            div.classList.add("row", "piece-entry", "mb-2");
+            div.innerHTML = `
+                <div class="col">
+                    <label class="form-label">Weight (kg)</label>
+                    <input name="Pieces[${pieceIndex}].Weight" class="form-control" />
+                </div>
+                <div class="col">
+                    <label class="form-label">Length (cm)</label>
+                    <input name="Pieces[${pieceIndex}].Length" class="form-control" />
+                </div>
+                <div class="col">
+                    <label class="form-label">Width (cm)</label>
+                    <input name="Pieces[${pieceIndex}].Width" class="form-control" />
+                </div>
+                <div class="col">
+                    <label class="form-label">Height (cm)</label>
+                    <input name="Pieces[${pieceIndex}].Height" class="form-control" />
+                </div>
+                <div class="col">
+                    <label class="form-label">Quantity</label>
+                    <input name="Pieces[${pieceIndex}].Quantity" class="form-control" />
+                </div>
+                <div class="col-auto d-flex align-items-end">
+                    <button type="button" class="btn btn-danger removePieceBtn">Remove</button>
+                </div>
+            `;
+            piecesContainer.appendChild(div);
+            pieceIndex++;
+        });
+
+        piecesContainer.addEventListener("click", function (e) {
+            if (e.target.classList.contains("removePieceBtn")) {
+                e.target.closest(".piece-entry").remove();
+            }
+        });
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+        const collectionCountry = document.getElementById("collectionCountry");
+        const collectionRegion = document.getElementById("collectionRegion");
+        const deliveryCountry = document.getElementById("deliveryCountry");
+        const deliveryRegion = document.getElementById("deliveryRegion");
+        const shipmentType = document.getElementById("shipmentType");
+        const incoTerm = document.getElementById("incoTerm");
+
+        // IncoTerms logic
+        function updateIncoTerms() {
+            incoTerm.innerHTML = "";
+            let terms = [];
+
+            if (shipmentType.value === "Local") {
+                terms = ["DTD"];
+            } else if (shipmentType.value === "Export") {
+                terms = ["DDP","DDU","DAP","CPT","CIF"];
+            } else if (shipmentType.value === "Import") {
+                terms = ["DDP","DDU","EXW","CPT"];
+            } else if (shipmentType.value === "Cross Trade") {
+                terms = ["EXW"];
+            }
+
+            terms.forEach(t => {
+                const opt = document.createElement("option");
+                opt.value = t;
+                opt.text = t;
+                incoTerm.appendChild(opt);
+            });
+        }
+
+        shipmentType.addEventListener("change", () => {
+            updateIncoTerms();
+            updateCountriesAndRegions();
+        });
+        updateIncoTerms();
+
+        // Countries + Regions
+        const countries = [
+            "South Africa","United States","United Kingdom","Germany","France","India","China","Japan","Australia"
+        ];
+        const saRegions = ["Gauteng","Western Cape","KwaZulu-Natal","Eastern Cape","Free State","Mpumalanga","Limpopo","North West","Northern Cape"];
+
+        function populateCountries(selectElement, shipmentTypeValue, isCollection) {
+            selectElement.innerHTML = "";
+            let options = [];
+
+            if (shipmentTypeValue === "Local") {
+                options = ["South Africa"];
+            } else if (shipmentTypeValue === "Export") {
+                options = isCollection ? ["South Africa"] : countries.filter(c => c !== "South Africa");
+            } else if (shipmentTypeValue === "Import") {
+                options = isCollection ? countries.filter(c => c !== "South Africa") : ["South Africa"];
+            } else if (shipmentTypeValue === "Cross Trade") {
+                options = countries.filter(c => c !== "South Africa");
+            } else {
+                options = countries;
+            }
+
+            options.forEach(c => {
+                const opt = document.createElement("option");
+                opt.value = c;
+                opt.text = c;
+                selectElement.appendChild(opt);
+            });
+
+            if (options.length > 0) {
+                selectElement.value = options[0];
+            }
+        }
+
+        function populateRegions(selectElement, country) {
+            selectElement.innerHTML = "";
+            let options = [];
+
+            if (country === "South Africa") {
+                options = saRegions;
+            } else if (country === "United States") {
+                options = ["California","Texas","New York","Florida","Illinois"];
+            } else if (country === "United Kingdom") {
+                options = ["England","Scotland","Wales","Northern Ireland"];
+            } else {
+                options = ["Region 1","Region 2","Region 3"];
+            }
+
+            options.forEach(r => {
+                const opt = document.createElement("option");
+                opt.value = r;
+                opt.text = r;
+                selectElement.appendChild(opt);
+            });
+
+            if (options.length > 0) {
+                selectElement.value = options[0];
+            }
+        }
+
+        function updateCountriesAndRegions() {
+            populateCountries(collectionCountry, shipmentType.value, true);
+            populateCountries(deliveryCountry, shipmentType.value, false);
+
+            populateRegions(collectionRegion, collectionCountry.value);
+            populateRegions(deliveryRegion, deliveryCountry.value);
+        }
+
+        // Run once on load
+        updateCountriesAndRegions();
+
+        // Add change listeners
+        collectionCountry.addEventListener("change", () => {
+            populateRegions(collectionRegion, collectionCountry.value);
+        });
+        deliveryCountry.addEventListener("change", () => {
+            populateRegions(deliveryRegion, deliveryCountry.value);
+        });
+    });
+</script>

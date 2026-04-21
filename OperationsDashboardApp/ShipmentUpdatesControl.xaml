@@ -1,0 +1,56 @@
+﻿<UserControl x:Class="OperationsDashboardApp.ShipmentUpdatesControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="Auto" Width="Auto">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Background="{StaticResource SecondaryBrush}">
+            <Label Content="Shipment Updates"
+                   FontFamily="{StaticResource FancyFont}"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource PrimaryBrush}"
+                   VerticalAlignment="Center"
+                   DockPanel.Dock="Left"
+                   Padding="10,0,0,0"/>
+        </DockPanel>
+
+        <!-- DataGrid -->
+        <DataGrid x:Name="dgvUpdates"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  Margin="0"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch">
+
+            <DataGrid.Columns>
+                <!-- Hide Id from user but keep for internal logic -->
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="0" Visibility="Collapsed"/>
+                <DataGridTextColumn Header="Reference" Binding="{Binding ShipmentReference}" Width="*"/>
+                <DataGridTextColumn Header="Pieces" Binding="{Binding TotalPieces}" Width="*"/>
+                <DataGridTextColumn Header="Weight" Binding="{Binding TotalWeight}" Width="*"/>
+                <DataGridTextColumn Header="Update Date" Binding="{Binding UpdateDate, StringFormat=yyyy/MM/dd}" Width="*"/>
+                <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Update Button -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="10">
+            <Button x:Name="btnUpdate"
+                    Content="Update Shipment"
+                    Style="{StaticResource TableActionButton}"
+                    Click="BtnUpdate_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

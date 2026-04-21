@@ -1,0 +1,90 @@
+﻿@model OperationsPortal.Models.Rating
+@{
+    ViewData["Title"] = "Rate Our Service";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="rating-container">
+    <h2 class="block-title">Rate Our Service</h2>
+
+    <form asp-action="RateService" method="post">
+        <div class="mb-3">
+            <label asp-for="Name">Your Name</label>
+            <input asp-for="Name" class="form-control" placeholder=" Your Name" required />
+            <span asp-validation-for="Name"></span>
+        </div>
+        <div id="starContainer" class="stars">
+            <span class="star" data-value="1">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="5">&#9733;</span>
+        </div>        
+        <span asp-validation-for="Score"></span>
+
+        <div id="ratingValidation" class="validation-message" style="display:none;">
+            Please select a rating
+        </div>
+
+
+        <input type="hidden" asp-for="Score" id="Rating" required />
+        <span asp-validation-for="Score"></span>
+        <div class="mb-3">
+            <label asp-for="Comment" >Comment</label>
+            <textarea asp-for="Comment" class="form-control comment-box" rows="4" placeholder="Your feedback..." required></textarea>
+            <span asp-validation-for="Comment"></span>
+        </div>
+        <button type="submit" class="btn">Submit Feedback</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const stars = document.querySelectorAll(".star");
+        const ratingInput = document.getElementById("Rating");
+        const form = document.querySelector("form");
+        const starContainer = document.getElementById("starContainer");
+        const validationMessage = document.getElementById("ratingValidation");
+
+        stars.forEach((star, index) => {
+            star.addEventListener("click", () => {
+                // Reset all stars
+                stars.forEach(s => s.classList.remove("selected"));
+
+                // Highlight up to the clicked star
+                for (let i = 0; i <= index; i++) {
+                    stars[i].classList.add("selected");
+                }
+
+                // Set hidden input value
+                ratingInput.value = index + 1;
+
+                // Clear validation styles
+                starContainer.classList.remove("invalid");
+                validationMessage.style.display = "none";
+            });
+
+            // Hover effect preview
+            star.addEventListener("mouseover", () => {
+                stars.forEach(s => s.classList.remove("hover"));
+                for (let i = 0; i <= index; i++) {
+                    stars[i].classList.add("hover");
+                }
+            });
+
+            star.addEventListener("mouseout", () => {
+                stars.forEach(s => s.classList.remove("hover"));
+            });
+        });
+
+        // Validate on submit
+        form.addEventListener("submit", function (e) {
+            if (!ratingInput.value) {
+                e.preventDefault();
+                starContainer.classList.add("invalid");
+                validationMessage.style.display = "block";
+            }
+        });
+    });
+</script>

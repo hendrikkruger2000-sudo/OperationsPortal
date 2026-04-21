@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="OperationsDashboard/OperationsDashboard.csproj" Id="ac611b70-a48a-4090-b942-ab1d685d1f6b" />
+  <Project Path="OperationsDashboardApp/OperationsDashboardApp.csproj" Id="02267ac8-02b0-43bb-8550-ae663a0e99e4" />
+  <Project Path="OperationsPortal/OperationsPortal.csproj" />
+</Solution>

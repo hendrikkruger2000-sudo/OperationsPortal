@@ -1,0 +1,125 @@
+﻿@model OperationsPortal.Models.Collection
+
+@{
+    ViewData["Title"] = "Collection Details";
+}
+
+<h2>Collection Details</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h4>Shipment Info</h4>
+        <dl class="row">
+            <dt class="col-sm-3">Shipment Type</dt>
+            <dd class="col-sm-9">@Model.ShipmentType</dd>
+
+            <dt class="col-sm-3">IncoTerm</dt>
+            <dd class="col-sm-9">@Model.IncoTerm</dd>
+
+            <dt class="col-sm-3">Collection Date</dt>
+            <dd class="col-sm-9">@Model.CollectionDate.ToShortDateString()</dd>
+
+            <dt class="col-sm-3">Shipper Notes</dt>
+            <dd class="col-sm-9">@Model.ShipperNotes</dd>
+        </dl>
+
+        <h4>Collection Details</h4>
+        <dl class="row">
+            <dt class="col-sm-3">Company</dt>
+            <dd class="col-sm-9">@Model.CollectionCompanyName</dd>
+
+            <dt class="col-sm-3">Address</dt>
+            <dd class="col-sm-9">
+                @Model.CollectionStreet @Model.CollectionStreetNumber,
+                @Model.CollectionSuburb, @Model.CollectionCity,
+                @Model.CollectionPostalCode, @Model.CollectionCountry
+            </dd>
+
+            <dt class="col-sm-3">Region</dt>
+            <dd class="col-sm-9">@Model.CollectionRegion</dd>
+
+            <dt class="col-sm-3">Contact</dt>
+            <dd class="col-sm-9">@Model.CollectionContactName (@Model.CollectionContactNumber)</dd>
+
+            <dt class="col-sm-3">Emails</dt>
+            <dd class="col-sm-9">@Model.CollectionEmails</dd>
+        </dl>
+
+        <h4>Delivery Details</h4>
+        <dl class="row">
+            <dt class="col-sm-3">Company</dt>
+            <dd class="col-sm-9">@Model.DeliveryCompanyName</dd>
+
+            <dt class="col-sm-3">Address</dt>
+            <dd class="col-sm-9">
+                @Model.DeliveryStreet @Model.DeliveryStreetNumber,
+                @Model.DeliverySuburb, @Model.DeliveryCity,
+                @Model.DeliveryPostalCode, @Model.DeliveryCountry
+            </dd>
+
+            <dt class="col-sm-3">Region</dt>
+            <dd class="col-sm-9">@Model.DeliveryRegion</dd>
+
+            <dt class="col-sm-3">Contact</dt>
+            <dd class="col-sm-9">@Model.DeliveryContactName (@Model.DeliveryContactNumber)</dd>
+
+            <dt class="col-sm-3">Emails</dt>
+            <dd class="col-sm-9">@Model.DeliveryEmails</dd>
+        </dl>
+
+        <h4>Shipment Pieces</h4>
+
+        @if (Model.Pieces != null && Model.Pieces.Any())
+        {
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Length</th>
+                        <th>Width</th>
+                        <th>Height</th>
+                        <th>Weight</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var piece in Model.Pieces)
+                    {
+                        <tr>
+                            <td>@piece.Length</td>
+                            <td>@piece.Width</td>
+                            <td>@piece.Height</td>
+                            <td>@piece.Weight</td>
+                            <td>@piece.Quantity</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No pieces recorded.</p>
+        }
+
+        <h4>Uploaded Documents</h4>
+        @if (!string.IsNullOrEmpty(Model.UploadedDocuments))
+        {
+            var files = Model.UploadedDocuments.Split(',');
+            <ul>
+                @foreach (var file in files)
+                {
+                    <li>
+                        <a href="~/uploads/@file" target="_blank">@file</a>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No documents uploaded.</p>
+        }
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
