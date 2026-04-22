@@ -40,7 +40,8 @@
             <Button x:Name="btnUpdates" Content="Shipment Updates" Height="50" Margin="5" Click="btnUpdates_Click"/>
             <Button x:Name="btnJobBook" Content="Job Book" Height="50" Margin="5" Click="btnJobBook_Click"/>
             <Button x:Name="btnFiles" Content="Files" Height="50" Margin="5" Click="btnFiles_Click"/>
-            <Button x:Name="btnStock" Content="Stock" Height="50" Margin="5" Click="btnStock_Click"/>
+            <Button x:Name="btnTracking" Content="Tracking" Height="50" Margin="5" Click="btnTracking_Click"/>
+            <Button x:Name="btnInvoicing" Content="Invoicing" Height="50" Margin="5" Click="btnInvoicing_Click"/>
         </StackPanel>
 
         <!-- Content Area -->

@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using OperationsPortal.Models;
+using OperationsPortal.Views;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -52,9 +53,13 @@ namespace OperationsDashboardApp
             contentPanel.Content = new FilesControl(_options);
         }
 
-        private void btnStock_Click(object sender, RoutedEventArgs e)
+        private void btnTracking_Click(object sender, RoutedEventArgs e)
         {
-            contentPanel.Content = new System.Windows.Controls.Label { Content = "Stock Page" };
+            contentPanel.Content = new Tracking();
+        }
+        private void btnInvoicing_Click(object sender, RoutedEventArgs e)
+        {
+            contentPanel.Content = new Invoicing();
         }
     }
 }

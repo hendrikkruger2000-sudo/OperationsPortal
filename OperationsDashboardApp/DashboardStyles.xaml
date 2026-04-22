@@ -157,6 +157,16 @@
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Padding" Value="8"/>
     </Style>
+    
+    <Style x:Key="DashboardDataGridStyle" TargetType="DataGrid">
+        <Setter Property="Background" Value="#ffffff"/>
+        <Setter Property="RowBackground" Value="#f9f9f9"/>
+        <Setter Property="AlternatingRowBackground" Value="#eeeeee"/>
+        <Setter Property="BorderBrush" Value="#cccccc"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontFamily" Value="{StaticResource FancyFont}"/>
+        <Setter Property="FontSize" Value="14"/>
+    </Style>
 
     <!-- DataGridRow Hover Style -->
     <Style TargetType="DataGridRow">
