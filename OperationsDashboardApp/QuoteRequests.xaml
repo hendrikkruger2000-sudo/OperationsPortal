@@ -1,0 +1,192 @@
+﻿<UserControl x:Class="OperationsDashboardApp.QuoteRequests"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wfi="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+             Background="#f4f4f4">
+
+    <Grid>
+        <!-- Quotes Table -->
+        <DataGrid x:Name="QuotesGrid"
+                  AutoGenerateColumns="False"
+                  Margin="10"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  MouseDoubleClick="QuotesGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Quote #" Binding="{Binding QuoteNumber}" Width="120"/>
+                <DataGridTextColumn Header="Customer" Binding="{Binding CollectionCompanyName}" Width="200"/>
+                <DataGridTextColumn Header="Pickup City" Binding="{Binding CollectionCity}" Width="150"/>
+                <DataGridTextColumn Header="Delivery City" Binding="{Binding DeliveryCity}" Width="150"/>
+                <DataGridTextColumn Header="Shipment Type" Binding="{Binding ShipmentType}" Width="120"/>
+                <DataGridTextColumn Header="IncoTerm" Binding="{Binding IncoTerm}" Width="120"/>
+                <DataGridTextColumn Header="Collection Date" Binding="{Binding CollectionDate}" Width="150"/>
+                <!-- Action buttons -->
+                <DataGridTemplateColumn Header="Actions" Width="200">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="View Documents" Margin="2" Click="ViewDocuments_Click"/>
+                                <Button Content="View Quote" Margin="2" Click="ViewQuote_Click"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Inline Details Panel -->
+        <Border x:Name="DetailsPanel"
+                Visibility="Collapsed"
+                Margin="10"
+                Padding="20"
+                Background="White"
+                BorderBrush="#ddd"
+                BorderThickness="1"
+                CornerRadius="8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Quote Details"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#2196F3"
+                               Margin="0,0,0,20"/>
+
+                    <!-- Customer Info -->
+                    <TextBlock Text="Customer Information" FontWeight="Bold" Foreground="#444"/>
+                    <TextBlock Text="{Binding SelectedQuote.CollectionCompanyName}" />
+                    <TextBlock Text="{Binding SelectedQuote.CollectionStreet}" />
+                    <TextBlock Text="{Binding SelectedQuote.CollectionCity}" />
+                    <TextBlock Text="{Binding SelectedQuote.CollectionCountry}" Margin="0,0,0,10"/>
+
+                    <!-- Delivery Info -->
+                    <TextBlock Text="Delivery Information" FontWeight="Bold" Foreground="#444"/>
+                    <TextBlock Text="{Binding SelectedQuote.DeliveryCompanyName}" />
+                    <TextBlock Text="{Binding SelectedQuote.DeliveryStreet}" />
+                    <TextBlock Text="{Binding SelectedQuote.DeliveryCity}" />
+                    <TextBlock Text="{Binding SelectedQuote.DeliveryCountry}" Margin="0,0,0,10"/>
+
+                    <!-- Shipment Info -->
+                    <TextBlock Text="Shipment Details" FontWeight="Bold" Foreground="#444"/>
+                    <TextBlock Text="{Binding SelectedQuote.ShipmentType}" />
+                    <TextBlock Text="{Binding SelectedQuote.IncoTerm}" />
+                    <TextBlock Text="{Binding SelectedQuote.CollectionDate}" Margin="0,0,0,10"/>
+
+                    <!-- Pieces -->
+                    <TextBlock Text="Pieces (Weights &amp; Dimensions)" FontWeight="Bold" Margin="0,10,0,5"/>
+                    <ItemsControl ItemsSource="{Binding SelectedQuote.Pieces}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Qty "/>
+                                    <TextBlock Text="{Binding Quantity}"/>
+                                    <TextBlock Text=" - "/>
+                                    <TextBlock Text="{Binding Weight}"/>
+                                    <TextBlock Text=" kg, "/>
+                                    <TextBlock Text="{Binding Length}"/>
+                                    <TextBlock Text=" x "/>
+                                    <TextBlock Text="{Binding Width}"/>
+                                    <TextBlock Text=" x "/>
+                                    <TextBlock Text="{Binding Height}"/>
+                                    <TextBlock Text=" cm"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Rate Entry Fields -->
+                    <TextBlock Text="Enter Rates" FontSize="18" FontWeight="Bold" Foreground="#2196F3" Margin="0,20,0,10"/>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Labels + bound textboxes -->
+                        <TextBlock Text="Air Freight Rate:" FontWeight="Bold" Grid.Row="0" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.AirFreightRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="0" Grid.Column="1"/>
+
+                        <TextBlock Text="Road Freight Rate:" FontWeight="Bold" Grid.Row="1" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.RoadFreightRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="1" Grid.Column="1"/>
+
+                        <TextBlock Text="Sea Freight Rate:" FontWeight="Bold" Grid.Row="2" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.SeaFreightRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="2" Grid.Column="1"/>
+
+                        <TextBlock Text="Customs Clearance Rate:" FontWeight="Bold" Grid.Row="3" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.CustomsClearanceRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="3" Grid.Column="1"/>
+
+                        <TextBlock Text="Delivery Rate:" FontWeight="Bold" Grid.Row="4" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.DeliveryRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="4" Grid.Column="1"/>
+
+                        <TextBlock Text="Collection Rate:" FontWeight="Bold" Grid.Row="5" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.CollectionRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="5" Grid.Column="1"/>
+
+                        <TextBlock Text="Fuel Surcharge:" FontWeight="Bold" Grid.Row="6" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.FuelSurcharge, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="6" Grid.Column="1"/>
+
+                        <TextBlock Text="Customs VATs:" FontWeight="Bold" Grid.Row="7" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.CustomsVATs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="7" Grid.Column="1"/>
+
+                        <TextBlock Text="Customs Duties:" FontWeight="Bold" Grid.Row="8" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.CustomsDuties, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="8" Grid.Column="1"/>
+
+                        <TextBlock Text="Insurance:" FontWeight="Bold" Grid.Row="9" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.Insurance, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="9" Grid.Column="1"/>
+
+                        <TextBlock Text="Packaging:" FontWeight="Bold" Grid.Row="10" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.Packaging, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}" Grid.Row="10" Grid.Column="1"/>
+
+                        <TextBlock Text="DG Declaration:" FontWeight="Bold" Grid.Row="11" Grid.Column="0"/>
+                        <TextBox Text="{Binding SelectedQuote.DGDeclaration, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:F2}}"
+                                 Grid.Row="11" Grid.Column="1" Margin="5" Padding="6" Background="#fafafa" BorderBrush="#ccc" BorderThickness="1" Language="en-US"/>
+                    </Grid>
+
+                    <!-- Confirm / Cancel Buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                        <Button Content="Confirm"
+                                Width="120"
+                                Margin="5"
+                                Padding="8"
+                                Background="#2196F3"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                Click="ConfirmRates_Click"/>
+                        <Button Content="Cancel"
+                                Width="120"
+                                Margin="5"
+                                Padding="8"
+                                Background="#f44336"
+                                Foreground="White"
+                                FontWeight="Bold"
+                                Click="CancelRates_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Inline PDF Viewer -->
+        <Grid x:Name="gridQuotePdf" Visibility="Collapsed">
+            <DockPanel LastChildFill="True">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" HorizontalAlignment="Right" Margin="5">
+                    <Button Content="Back" Click="Back_Click" Background="#2196F3" Foreground="White"/>
+                </StackPanel>
+                <wfi:WindowsFormsHost x:Name="quotePdfHost" Margin="5"/>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</UserControl>

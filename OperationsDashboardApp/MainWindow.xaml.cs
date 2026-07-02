@@ -61,5 +61,9 @@ namespace OperationsDashboardApp
         {
             contentPanel.Content = new Invoicing();
         }
+        private void btnQuoteRequest_Click(object sender, RoutedEventArgs e)
+        {
+            contentPanel.Content = new QuoteRequests(_options);
+        }
     }
 }

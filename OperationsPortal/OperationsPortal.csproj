@@ -14,7 +14,6 @@
     <PackageReference Include="GrapeCity.Documents.Pdf" Version="7.2.3" />
     <PackageReference Include="GrapeCity.Documents.Word" Version="7.2.3" />
     <PackageReference Include="HtmlRenderer.PdfSharp" Version="1.5.2" />
-    <PackageReference Include="IronPdf" Version="2026.4.1" />
     <PackageReference Include="itext7" Version="9.6.0" />
     <PackageReference Include="itext7.bouncy-castle-adapter" Version="9.6.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.5" />

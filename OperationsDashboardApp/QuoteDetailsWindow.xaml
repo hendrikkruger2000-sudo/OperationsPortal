@@ -1,0 +1,57 @@
+﻿<Window x:Class="OperationsDashboardApp.QuoteDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Quote Details" Height="600" Width="800">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <TextBlock Text="Quote Details" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+            <!-- Show basic info -->
+            <TextBlock Text="{Binding QuoteNumber}" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Text="{Binding CollectionCompanyName}" Margin="0,0,0,10"/>
+            <TextBlock Text="{Binding DeliveryCompanyName}" Margin="0,0,0,20"/>
+
+            <!-- Editable rate fields -->
+            <StackPanel>
+                <Label Content="Air Freight"/>
+                <TextBox Text="{Binding AirFreightRate}" />
+
+                <Label Content="Road Freight"/>
+                <TextBox Text="{Binding RoadFreightRate}" />
+
+                <Label Content="Sea Freight"/>
+                <TextBox Text="{Binding SeaFreightRate}" />
+
+                <Label Content="Customs Clearance"/>
+                <TextBox Text="{Binding CustomsClearanceRate}" />
+
+                <Label Content="Delivery"/>
+                <TextBox Text="{Binding DeliveryRate}" />
+
+                <Label Content="Collection"/>
+                <TextBox Text="{Binding CollectionRate}" />
+
+                <Label Content="Fuel Surcharge"/>
+                <TextBox Text="{Binding FuelSurcharge}" />
+
+                <Label Content="Customs VATs"/>
+                <TextBox Text="{Binding CustomsVATs}" />
+
+                <Label Content="Customs Duties"/>
+                <TextBox Text="{Binding CustomsDuties}" />
+
+                <Label Content="Insurance"/>
+                <TextBox Text="{Binding Insurance}" />
+
+                <Label Content="Packaging"/>
+                <TextBox Text="{Binding Packaging}" />
+
+                <Label Content="DG Declaration"/>
+                <TextBox Text="{Binding DGDeclaration}" />
+            </StackPanel>
+
+            <Button Content="Save Rates" Margin="0,20,0,0" Width="120" Click="SaveRates_Click"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

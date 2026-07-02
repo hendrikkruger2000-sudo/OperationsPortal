@@ -76,6 +76,9 @@ namespace OperationsPortal.Migrations
                     b.Property<string>("CommercialInvoicePath")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("CustomsReleasePath")
                         .HasColumnType("TEXT");
 
@@ -160,6 +163,9 @@ namespace OperationsPortal.Migrations
                     b.Property<string>("Person")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("QuoteId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("SADPath")
                         .HasColumnType("TEXT");
 
@@ -180,6 +186,9 @@ namespace OperationsPortal.Migrations
 
                     b.Property<string>("ShipperNotes")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("UploadedDocuments")
@@ -277,10 +286,179 @@ namespace OperationsPortal.Migrations
                         new
                         {
                             Id = 1,
-                            PasswordHash = "$2a$11$U80OMmBrMf0.jlmAiYng5euNNc4IiZ0D..XYmURTOnvafdCoZv/Jq",
+                            PasswordHash = "$2a$11$VCd3AqIlkfpUcDM0XX.ynOQIPHljI.HGq8kJqgE4t4w45jrFwUD02",
                             Role = "Admin",
                             Username = "testuser"
                         });
+                });
+
+            modelBuilder.Entity("OperationsPortal.Models.Quote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal?>("AirFreightRate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CollectionCity")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CollectionCompanyName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CollectionContactName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CollectionContactNumber")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CollectionCountry")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CollectionDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CollectionEmails")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CollectionPostalCode")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("CollectionRate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CollectionStreet")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CommercialInvoicePath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("CustomsClearanceRate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("CustomsDuties")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("CustomsVATs")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("DGDeclaration")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeliveryCity")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeliveryCompanyName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeliveryContactName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeliveryContactNumber")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeliveryCountry")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeliveryEmails")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeliveryPostalCode")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("DeliveryRate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DeliveryStreet")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("FuelSurcharge")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("IncoTerm")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("Insurance")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MSDSPath")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("Packaging")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("QuoteNumber")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("RoadFreightRate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("SeaFreightRate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShipmentType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ShipperNotes")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Quotes");
+                });
+
+            modelBuilder.Entity("OperationsPortal.Models.QuotePiece", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Height")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Length")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("QuoteId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("Weight")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Width")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("QuoteId");
+
+                    b.ToTable("QuotePieces");
                 });
 
             modelBuilder.Entity("OperationsPortal.Models.Rating", b =>
@@ -344,7 +522,23 @@ namespace OperationsPortal.Migrations
                     b.Navigation("Collection");
                 });
 
+            modelBuilder.Entity("OperationsPortal.Models.QuotePiece", b =>
+                {
+                    b.HasOne("OperationsPortal.Models.Quote", "Quote")
+                        .WithMany("Pieces")
+                        .HasForeignKey("QuoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Quote");
+                });
+
             modelBuilder.Entity("OperationsPortal.Models.Collection", b =>
+                {
+                    b.Navigation("Pieces");
+                });
+
+            modelBuilder.Entity("OperationsPortal.Models.Quote", b =>
                 {
                     b.Navigation("Pieces");
                 });

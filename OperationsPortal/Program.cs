@@ -10,6 +10,8 @@ builder.Services.AddControllersWithViews();   // ✅ Enables MVC + API controlle
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddDistributedMemoryCache();
+builder.Logging.AddConsole();
+
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30); // session lifetime

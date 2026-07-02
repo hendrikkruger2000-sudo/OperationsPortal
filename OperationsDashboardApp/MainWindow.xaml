@@ -2,8 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Operations Portal"
-        Height="800" Width="1200"
-        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        WindowState="Maximized"
+        ResizeMode="NoResize"
         Background="{StaticResource DashboardBackground}">
 
     <Grid>
@@ -42,6 +43,7 @@
             <Button x:Name="btnFiles" Content="Files" Height="50" Margin="5" Click="btnFiles_Click"/>
             <Button x:Name="btnTracking" Content="Tracking" Height="50" Margin="5" Click="btnTracking_Click"/>
             <Button x:Name="btnInvoicing" Content="Invoicing" Height="50" Margin="5" Click="btnInvoicing_Click"/>
+            <Button x:Name="btnQuoteRequests" Content="Quote Requests" Height="50" Margin="5" Click="btnQuoteRequest_Click"/>
         </StackPanel>
 
         <!-- Content Area -->

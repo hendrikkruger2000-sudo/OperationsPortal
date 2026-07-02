@@ -6,6 +6,9 @@ namespace OperationsPortal.Models
     public class Collection
     {
         public int Id { get; set; }
+        public int QuoteId { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public string? Status { get; set; }
 
         // Shipment Information
         public string ShipmentType { get; set; }
